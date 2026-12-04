@@ -70,7 +70,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Coin
   value: 1
   sound: {fileID: 8300000, guid: f1a9271e1c43c1548a15c4863c0fafcc, type: 3}
-  sparkle: {fileID: 2420625781104364619, guid: d4c0a3a8efdc40946b4fdb9c31cd76f5, type: 3}
 --- !u!114 &2638009138460657326
 MonoBehaviour:
   m_ObjectHideFlags: 0

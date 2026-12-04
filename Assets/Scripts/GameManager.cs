@@ -143,9 +143,10 @@ public class GameManager : MonoBehaviour
         SfxPlayer.Instance.Play(loseSound);
     }
 
-    // each text is set only when its number changes
-    void UpdateScore() => scoreText.text = $"Coins {score}/{targetScore}";
-    void UpdateLives() => livesText.text = $"Lives {Mathf.Max(lives, 0)}";
+    // each text is set only when its number changes, with SetText's number arguments:
+    // $"Coins {score}/{targetScore}" used to make a new string on every pickup
+    void UpdateScore() => scoreText.SetText("Coins {0}/{1}", score, targetScore);
+    void UpdateLives() => livesText.SetText("Lives {0}", Mathf.Max(lives, 0));
 
     void ShowMessage(string text)
     {
