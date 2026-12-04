@@ -1,6 +1,6 @@
 # CS464 Assignment 05 · Mayasa Fakhar · BSCS23069
 
-**Video (90–180 s):** [VIDEO LINK]
+**Video (90–180 s):** https://drive.google.com/file/d/1btSIjnObiuaZERi5LmqfhxvjgKI3Xhc4/view?usp=sharing (1:51)
 
 <p>
 <img src="Docs/level-1.png" width="320" alt="Level 1 in its own light">
