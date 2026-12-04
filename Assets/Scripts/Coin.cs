@@ -3,16 +3,11 @@ using UnityEngine;
 public class Coin : MonoBehaviour
 {
     [SerializeField] int value = 1;
-    [SerializeField] float spinSpeed = 120f; // degrees per second
     [SerializeField] AudioClip sound;
-    [SerializeField] GameObject sparkle;     // Stop Action Destroy, so it cleans itself up
 
     bool collected;
 
-    void Update()
-    {
-        transform.Rotate(0f, spinSpeed * Time.deltaTime, 0f, Space.World);
-    }
+    // the spin and the bob are PickupSpin's, on the coin's Visual child
 
     void OnTriggerEnter(Collider other)
     {
@@ -23,9 +18,9 @@ public class Coin : MonoBehaviour
         collected = true;
         GameManager.Instance.AddScore(value);
 
-        // the sound plays on the SfxPlayer and the sparkle is its own object, so neither goes with the coin
+        // the sound plays on the SfxPlayer and the sparkle comes from the pool, so neither goes with the coin
         SfxPlayer.Instance.Play(sound);
-        Instantiate(sparkle, transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        SparklePool.Instance.Play(transform.position);
+        gameObject.SetActive(false);   // switched off, not destroyed: nothing for the garbage collector
     }
 }

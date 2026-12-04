@@ -39,7 +39,7 @@ public class PlayerController : MonoBehaviour
     float lastPressedTime = -1f;
     float leftGroundTime;
     Vector3 groundPoint, groundNormal = Vector3.up;
-    Coroutine squash;
+    float squashStart = -1f;
 
     void Awake()
     {
@@ -88,15 +88,13 @@ public class PlayerController : MonoBehaviour
             lastPressedTime = -1f;
         }
 
-        // squash once per real landing
+        // squash once per real landing. A timer, not a coroutine: StartCoroutine allocated on every landing
         if (!isGrounded && wasGrounded)
             leftGroundTime = Time.time;
         if (isGrounded && !wasGrounded && Time.time - leftGroundTime > minAirTime)
-        {
-            if (squash != null) StopCoroutine(squash);
-            squash = StartCoroutine(Squash());
-        }
+            squashStart = Time.time;
         wasGrounded = isGrounded;
+        Squash();
     }
 
     void FixedUpdate()
@@ -190,21 +188,20 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    IEnumerator Squash()
+    void Squash()
     {
+        if (squashStart < 0f) return;
+        float elapsed = Time.time - squashStart;
+        if (elapsed >= squashDuration)
+        {
+            SetBodyScale(Vector3.one); // exactly at rest
+            squashStart = -1f;
+            return;
+        }
         // keep the volume: x and z grow when y shrinks
         float side = 1f / Mathf.Sqrt(squashY);
         Vector3 squashed = new Vector3(side, squashY, side);
-
-        for (float elapsed = 0f; elapsed < squashDuration; elapsed += Time.deltaTime)
-        {
-            float p = Ease.OutBack(elapsed / squashDuration);
-            SetBodyScale(Vector3.LerpUnclamped(squashed, Vector3.one, p));
-            yield return null;
-        }
-
-        SetBodyScale(Vector3.one); // exactly at rest
-        squash = null;
+        SetBodyScale(Vector3.LerpUnclamped(squashed, Vector3.one, Ease.OutBack(elapsed / squashDuration)));
     }
 
     void SetBodyScale(Vector3 scale)
