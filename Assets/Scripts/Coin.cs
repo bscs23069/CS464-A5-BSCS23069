@@ -3,16 +3,12 @@ using UnityEngine;
 public class Coin : MonoBehaviour
 {
     [SerializeField] int value = 1;
-    [SerializeField] float spinSpeed = 120f; // degrees per second
     [SerializeField] AudioClip sound;
     [SerializeField] GameObject sparkle;     // Stop Action Destroy, so it cleans itself up
 
     bool collected;
 
-    void Update()
-    {
-        transform.Rotate(0f, spinSpeed * Time.deltaTime, 0f, Space.World);
-    }
+    // the spin and the bob are PickupSpin's, on the coin's Visual child
 
     void OnTriggerEnter(Collider other)
     {
